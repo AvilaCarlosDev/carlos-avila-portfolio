@@ -14,10 +14,10 @@ const item = (d, id) => d.proyectos.items.find((i) => i.id === id)
 
 describe('cifras verificadas de los proyectos', () => {
   for (const [nombre, d] of [['ES', es], ['EN', en]]) {
-    it(`${nombre}: polaris-local-ai muestra 9 ids de texto y visión, 1 modelo de imagen y 41 pruebas`, () => {
+    it(`${nombre}: polaris-local-ai muestra 4 modelos de chat, 1 modelo de imagen y 41 pruebas`, () => {
       const o = V['polaris-local-ai']
       const n = numeros(item(d, 'polaris-local-ai').numbers)
-      expect(n).toEqual([o.modelosTextoVision, o.modelosImagen, o.pruebas])
+      expect(n).toEqual([o.modelosChat, o.modelosImagen, o.pruebas])
     })
 
     it(`${nombre}: Forja muestra 160 pruebas, 109 pruebas de permisos y 13 migraciones`, () => {

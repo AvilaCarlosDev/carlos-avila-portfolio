@@ -65,9 +65,9 @@
       },
       {
         "id": "polaris-local-ai",
-        "description": "Stack de IA local para una AMD RX 580 de 8 GB: un router compatible con la API de OpenAI que sirve 9 ids de texto y visión (7 familias, hasta 35B MoE, con el 35B sobre Strata) y SD 3.5 para imágenes sobre Vulkan, sin nube y con benchmarks medidos en el propio equipo.",
+        "description": "Stack de IA local para una AMD RX 580 de 8 GB: un gateway compatible con OpenAI con qwen4-35b-a3b (35B MoE, contexto de 96K, visión) sobre el port Strata gfx803, más ornith-9b, ornith-9b-gpu, qwen3.5-4b y qwen3-embedding-0.6b; SD 3.5 para imágenes sobre Vulkan, sin nube y con benchmarks medidos en el propio equipo.",
         "numbers": [
-          "9 ids de texto y visión (7 familias)",
+          "4 modelos de chat",
           "1 modelo de imagen (SD 3.5)",
           "41 pruebas"
         ],

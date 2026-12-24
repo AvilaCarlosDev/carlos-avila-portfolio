@@ -41,14 +41,13 @@
       ]
     },
     "polaris-local-ai": {
-      "modelosTextoVision": 9,
-      "familiasTextoVision": 7,
+      "modelosChat": 4,
       "modelosImagen": 1,
       "pruebas": 41,
       "medido": "2026-12-24",
       "comandos": [
         "pytest -q → 41 passed",
-        "router.py: MODELS → 9 ids de texto y visión (7 familias, incluye -nothink y -ngram); IMG_MODELS → 1 id de imagen (sd35; SD 1.5 retirado el 2026-11-08)"
+        "docs/GATEWAY.md: catálogo del gateway → 4 modelos de chat (qwen4-35b-a3b en Strata, ornith-9b, ornith-9b-gpu, qwen3.5-4b) + qwen3-embedding-0.6b; SD 3.5 en :8086"
       ]
     },
     "openclaw-skills": {
