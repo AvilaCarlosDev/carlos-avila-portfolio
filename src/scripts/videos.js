@@ -1,4 +1,4 @@
-// Videos de los proyectos (la isla de polaris-local-ai): no se descargan hasta que la tarjeta
+// Videos de los proyectos (el barco STRAW HAT VOYAGE de polaris-local-ai): no se descargan hasta que la tarjeta
 // aparece en pantalla y se pausan al salir. Con movimiento reducido se queda la imagen fija.
 const quieto = matchMedia('(prefers-reduced-motion: reduce)')
 

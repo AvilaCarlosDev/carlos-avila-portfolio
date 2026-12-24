@@ -278,9 +278,9 @@ describe('quién soy y proyectos: contenido', () => {
         const nombre = media.getAttribute('alt') ?? media.getAttribute('aria-label') ?? ''
         expect(nombre.length, card.querySelector('h3').text).toBeGreaterThan(15)
       }
-      // polaris-local-ai se ve con su isla animada: video liviano que no se descarga hasta que hace falta.
+      // polaris-local-ai se ve con su escena animada: video liviano que no se descarga hasta que hace falta.
       const isla = doc.querySelector('#proyectos .proj video.anim')
-      expect(isla, 'video de la isla').not.toBeNull()
+      expect(isla, 'video de la escena').not.toBeNull()
       for (const a of ['muted', 'loop', 'playsinline']) expect(isla.hasAttribute(a), a).toBe(true)
       expect(isla.getAttribute('preload')).toBe('none')
       expect(isla.hasAttribute('autoplay'), 'arranca por script solo si se ve y sin movimiento reducido').toBe(false)
