@@ -41,13 +41,14 @@
       ]
     },
     "polaris-local-ai": {
-      "modelosTextoVision": 6,
-      "modelosImagen": 2,
-      "pruebas": 25,
-      "medido": "2026-10-06",
+      "modelosTextoVision": 9,
+      "familiasTextoVision": 7,
+      "modelosImagen": 1,
+      "pruebas": 41,
+      "medido": "2026-12-24",
       "comandos": [
-        "pytest -q → 25 passed",
-        "router.py: MODELS → 6 ids de texto y visión; IMG_MODELS → 2 ids de imagen (sd15, sd35)"
+        "pytest -q → 41 passed",
+        "router.py: MODELS → 9 ids de texto y visión (7 familias, incluye -nothink y -ngram); IMG_MODELS → 1 id de imagen (sd35; SD 1.5 retirado el 2026-11-08)"
       ]
     },
     "openclaw-skills": {

@@ -8,12 +8,13 @@ import en from '../src/i18n/en.json'
 import verificadas from '../src/data/verificadas.json'
 
 const V = verificadas.proyectos
-const numeros = (textos) => textos.join(' ').match(/\d+/g)?.map(Number) ?? []
+// Primera cifra de cada etiqueta: la tarjeta muestra un número por línea y el detalle va aparte.
+const numeros = (textos) => textos.map((t) => Number(t.match(/\d+/)?.[0]))
 const item = (d, id) => d.proyectos.items.find((i) => i.id === id)
 
 describe('cifras verificadas de los proyectos', () => {
   for (const [nombre, d] of [['ES', es], ['EN', en]]) {
-    it(`${nombre}: polaris-local-ai muestra 6 modelos de texto y visión, 2 de imagen y 25 pruebas`, () => {
+    it(`${nombre}: polaris-local-ai muestra 9 ids de texto y visión, 1 modelo de imagen y 41 pruebas`, () => {
       const o = V['polaris-local-ai']
       const n = numeros(item(d, 'polaris-local-ai').numbers)
       expect(n).toEqual([o.modelosTextoVision, o.modelosImagen, o.pruebas])

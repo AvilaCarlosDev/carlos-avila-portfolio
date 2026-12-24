@@ -65,11 +65,11 @@
       },
       {
         "id": "polaris-local-ai",
-        "description": "Local AI stack for an AMD RX 580 with 8 GB: an OpenAI-compatible router that serves text, vision and image models over Vulkan, with no cloud and benchmarks measured on the machine itself.",
+        "description": "Local AI stack for an AMD RX 580 with 8 GB: an OpenAI-compatible router serving 9 text and vision ids (7 families, up to 35B MoE, with the 35B on Strata) and SD 3.5 for images over Vulkan, with no cloud and benchmarks measured on the machine itself.",
         "numbers": [
-          "6 text and vision models",
-          "2 image models",
-          "25 tests"
+          "9 text and vision ids (7 families)",
+          "1 image model (SD 3.5)",
+          "41 tests"
         ],
         "url": "https://github.com/AvilaCarlosDev/polaris-local-ai",
         "shotAlt": "Animated floating voxel island: the polaris-local-ai 3D scene with water, palm trees and a lighthouse",
