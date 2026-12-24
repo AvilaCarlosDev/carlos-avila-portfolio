@@ -47,25 +47,32 @@ npm run preview # sirve dist/ localmente
 ```text
 src/
   i18n/          es.json y en.json: todo el texto del sitio, con la misma estructura
-  components/    Header, Hero, Quien, Proyectos, Curriculum, Contacto, Footer, Legal
+  components/    Header, Hero, Quien, Proyectos, Curriculum, Contacto, Footer, Legal,
+                 Consentimiento, Enlaces, Inicio y Pagina
   layouts/       Base.astro: SEO, hreflang, Open Graph, JSON-LD
-  pages/         index (ES), en/index, privacidad, en/privacy, 404
+  pages/         index (ES), en/index, privacidad, en/privacy, web-para-negocios,
+                 en/websites-for-business, casos/forja, en/case-studies/forja,
+                 links, en/links y 404
   data/          verificadas.json: cifras medidas en cada repositorio, con su comando
-  scripts/       contacto.js: validación y envío del formulario
+  scripts/       contacto.js (validación y envío), consentimiento.js (aviso de
+                 analítica), conversiones.js (eventos de contacto) y videos.js
+                 (reproduce el clip de polaris solo cuando se ve)
   assets/        imágenes que Astro optimiza
 public/          CV en PDF, favicons, og.jpg, robots, sitemap, manifest, security.txt
-tests/           pruebas del contenido, del formulario y del HTML construido
+tests/           pruebas del contenido, del formulario, de las cifras y del HTML construido
 docs/            spec de diseño y decisiones
 ```
 
 ## Pruebas
 
-`npm test` ejecuta 114 pruebas en cinco grupos:
+`npm test` ejecuta 214 pruebas en siete grupos (213 pasan; la comprobación de que hay Chrome solo se ejecuta en CI si falta el navegador):
 
 - **`i18n.test.js`:** español e inglés tienen exactamente la misma estructura, sin textos vacíos, y las cifras coinciden. El español es venezolano (tuteo): la prueba rechaza formas de voseo como "contame" o "podés".
+- **`consentimiento.test.js`:** el aviso de analítica con `PUBLIC_GA_ID`: aceptar, rechazar, recordar la respuesta y seguir funcionando si el almacenamiento falla.
 - **`contacto.test.js`:** validación del correo (formato, dominios desechables, registro MX) y envío por `FormData`.
+- **`conversiones.test.js`:** qué enlaces cuentan como contacto (WhatsApp, correo, CV) y el evento a Google Analytics solo cuando la analítica fue aceptada.
 - **`cifras.test.js`:** cada número de "Proyectos" coincide con `src/data/verificadas.json`, no queda ninguna cifra antigua y el CV en PDF usa las mismas cifras (si `pdftotext` está instalado).
-- **`layout.test.js`:** en un Chrome real, sobre el sitio construido: sin desborde horizontal, sin imágenes rotas y con las fuentes cargadas, en móvil (390 px), tableta (820 px) y escritorio (1440 px), para las cuatro páginas. Necesita Chrome o Chromium (`CHROME_PATH` si no está en la ruta habitual); en CI es obligatorio.
+- **`layout.test.js`:** en un Chrome real, sobre el sitio construido: sin desborde horizontal, sin imágenes rotas y con las fuentes cargadas, en móvil (390 px), tableta (820 px) y escritorio (1440 px), para las ocho páginas indexables. Necesita Chrome o Chromium (`CHROME_PATH` si no está en la ruta habitual); en CI es obligatorio.
 - **`sitio.test.js`:** sobre el HTML ya construido, por página: idioma, título y descripción, canonical, `hreflang` recíproco, Open Graph, un solo `h1`, JSON-LD, imágenes con `alt` y locales, enlaces internos que existen, pie con copyright; y a nivel de sitio: `robots.txt`, `sitemap.xml`, manifest, `security.txt`, 404 sin indexar, `og.jpg` de 1200×630 y cabeceras de seguridad.
 
 ## Cifras verificadas

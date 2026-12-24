@@ -47,25 +47,32 @@ npm run preview # serve dist/ locally
 ```text
 src/
   i18n/          es.json and en.json: all site text, with the same structure
-  components/    Header, Hero, Quien, Proyectos, Curriculum, Contacto, Footer, Legal
+  components/    Header, Hero, Quien, Proyectos, Curriculum, Contacto, Footer, Legal,
+                 Consentimiento, Enlaces, Inicio and Pagina
   layouts/       Base.astro: SEO, hreflang, Open Graph, JSON-LD
-  pages/         index (ES), en/index, privacidad, en/privacy, 404
+  pages/         index (ES), en/index, privacidad, en/privacy, web-para-negocios,
+                 en/websites-for-business, casos/forja, en/case-studies/forja,
+                 links, en/links and 404
   data/          verificadas.json: figures measured in each repository, with their command
-  scripts/       contacto.js: form validation and submission
+  scripts/       contacto.js (validation and submission), consentimiento.js (analytics
+                 notice), conversiones.js (contact events) and videos.js (plays the
+                 polaris clip only when visible)
   assets/        images that Astro optimizes
 public/          CV PDFs, favicons, og.jpg, robots, sitemap, manifest, security.txt
-tests/           tests for content, the form and the built HTML
+tests/           tests for content, the form, the figures and the built HTML
 docs/            design spec and decisions
 ```
 
 ## Tests
 
-`npm test` runs 114 tests in five groups:
+`npm test` runs 214 tests in seven groups (213 pass; the check that Chrome is available only runs in CI when the browser is missing):
 
 - **`i18n.test.js`:** Spanish and English have exactly the same structure, no empty strings, and the figures match.
+- **`consentimiento.test.js`:** the analytics notice with `PUBLIC_GA_ID`: accept, reject, remember the answer and keep working if storage fails.
 - **`contacto.test.js`:** email validation (format, disposable domains, MX record) and `FormData` submission.
+- **`conversiones.test.js`:** which links count as a contact (WhatsApp, email, CV) and the Google Analytics event only when analytics was accepted.
 - **`cifras.test.js`:** every number in "Projects" matches `src/data/verificadas.json`, and no old figure is left, and the PDF CV uses the same figures (if `pdftotext` is installed).
-- **`layout.test.js`:** in a real Chrome, on the built site: no horizontal overflow, no broken images and fonts loaded, at mobile (390 px), tablet (820 px) and desktop (1440 px), for all four pages. It needs Chrome or Chromium (`CHROME_PATH` if it is not in the usual location); required in CI.
+- **`layout.test.js`:** in a real Chrome, on the built site: no horizontal overflow, no broken images and fonts loaded, at mobile (390 px), tablet (820 px) and desktop (1440 px), for the eight indexable pages. It needs Chrome or Chromium (`CHROME_PATH` if it is not in the usual location); required in CI.
 - **`sitio.test.js`:** on the built HTML, per page: language, title and description, canonical, reciprocal `hreflang`, Open Graph, a single `h1`, JSON-LD, images with `alt` and local, internal links that exist, footer with copyright; and site-wide: `robots.txt`, `sitemap.xml`, manifest, `security.txt`, unindexed 404, a 1200×630 `og.jpg` and security headers.
 
 ## Verified figures

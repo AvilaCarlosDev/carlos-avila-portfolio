@@ -27,7 +27,7 @@
       ]
     },
     "mcp-readiness-check": {
-      "nota": "Ya no se muestra en el sitio (todavía no está inscrito en NPM). Se conserva porque el CV en PDF todavía cita estas cifras.",
+      "nota": "Ya no se muestra en el sitio (todavía no está inscrito en NPM) ni en el CV; se conserva como registro de la última medición.",
       "pruebas": 94,
       "cobertura": 94,
       "detalle": {
@@ -51,7 +51,7 @@
       ]
     },
     "openclaw-skills": {
-      "nota": "Ya no se muestra en el sitio (repositorio archivado). Se conserva porque el CV en PDF todavía cita estas cifras.",
+      "nota": "Ya no se muestra en el sitio (repositorio archivado) ni en el CV; se conserva como registro de la última medición.",
       "skills": 37,
       "byteAByte": 15,
       "derivadas": 2,
@@ -64,7 +64,7 @@
     }
   },
   "cv": {
-    "fecha": "2026-10-30",
+    "fecha": "2026-12-24",
     "nota": "Cifras que cita el CV en PDF (public/Carlos-Avila-CV-*.pdf), generado con cv/generar.sh desde cv/cv-*.html.",
     "cifras": {
       "Forja pruebas": 160
