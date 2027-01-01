@@ -20,12 +20,12 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
-    "globals": "17.14.0",
-    "node-html-parser": "9.0.7",
-    "playwright-core": "1.65.1",
-    "simple-icons": "16.38.1",
+    "globals": "17.15.1",
+    "node-html-parser": "9.0.25",
+    "playwright-core": "1.66.1",
+    "simple-icons": "16.42.0",
     "vitest": "5.1.2"
   },
   "engines": {
